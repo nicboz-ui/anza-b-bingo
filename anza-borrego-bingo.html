@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anza-Borrego Scavenger Bingo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f4a460 0%, #daa520 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #8b4513;
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .bingo-cell {
+            aspect-ratio: 1;
+            border: 3px solid #8b4513;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #fff8dc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #654321;
+        }
+        
+        .bingo-cell:hover {
+            background: #ffeaa7;
+            transform: scale(1.05);
+        }
+        
+        .bingo-cell.marked {
+            background: #90EE90;
+            border-color: #228b22;
+            color: #006400;
+        }
+        
+        .free-space {
+            background: #ffd700 !important;
+            font-size: 16px;
+            font-weight: bold;
+            color: #8b4513;
+        }
+        
+        .instructions {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌵 Anza-Borrego Scavenger Bingo 🦎</h1>
+        <div class="subtitle">Mark off what you see in the park!</div>
+        
+        <div class="bingo-grid">
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Ocotillo Plant</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Cholla Cactus</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Desert Wildflowers</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Lizard</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Roadrunner</div>
+            
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Barrel Cactus</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Palm Oasis</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Bighorn Sheep</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Hawk or Raptor</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Desert Wash</div>
+            
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Rock Formation</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Slot Canyon</div>
+            <div class="bingo-cell free-space">FREE SPACE<br>🌞</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Creosote Bush</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Animal Tracks</div>
+            
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Raven</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Badlands View</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Joshua Tree</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Desert Tortoise</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Smoke Tree</div>
+            
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Jackrabbit</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Desert Varnish</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Agave Plant</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Coyote</div>
+            <div class="bingo-cell" onclick="this.classList.toggle('marked')">Tarantula</div>
+        </div>
+        
+        <div class="instructions">
+            👆 Click on squares to mark them off as you spot each item!<br>
+            🖨️ Print this card to take with you on your adventure!
+        </div>
+    </div>
+    
+    <script>
+        // Optional: Add sound or animation when marking
+        document.querySelectorAll('.bingo-cell:not(.free-space)').forEach(cell => {
+            cell.addEventListener('click', function() {
+                if (this.classList.contains('marked')) {
+                    this.style.animation = 'none';
+                } else {
+                    this.style.animation = 'pop 0.3s ease';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
